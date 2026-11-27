@@ -1,0 +1,46 @@
+{
+  "info": {
+    "name": "WorkSphere API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3001/api/v1" },
+    { "key": "organizationId", "value": "org-demo" },
+    { "key": "accessToken", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"email\": \"owner@worksphere.test\",\n  \"password\": \"Owner123!\",\n  \"organizationId\": \"org-demo\"\n}" },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "List tasks",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "X-Organization-ID", "value": "{{organizationId}}" }
+        ],
+        "url": "{{baseUrl}}/tasks?page=1&limit=20"
+      }
+    },
+    {
+      "name": "Stale task update",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+          { "key": "X-Organization-ID", "value": "{{organizationId}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Concurrent update\",\n  \"version\": 999\n}" },
+        "url": "{{baseUrl}}/tasks/task-demo"
+      }
+    }
+  ]
+}
