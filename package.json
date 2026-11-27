@@ -1,0 +1,10 @@
+{
+  "name": "worksphere",
+  "private": true,
+  "workspaces": ["api", "frontend", "worker"],
+  "scripts": {
+    "dev": "npm run dev --workspace api",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present"
+  }
+}
